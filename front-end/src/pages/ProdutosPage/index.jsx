@@ -19,7 +19,7 @@ export default function ProdutosPage(){
             
         }
         fetchProdutos()
-    },[])
+    }, [])
     return (
     <div className='usuarios-page'>
       <div className='usuarios-heading'>
@@ -30,24 +30,32 @@ export default function ProdutosPage(){
         </div>
         <span className='usuarios-count'>{produtos.length} {produtos.length === 1 ? 'produto' : 'produto'}</span>
       </div>
-      <ul className='usuarios-list'>
+<ul className='usuarios-list'>
           {produtos.map(produto => (
-            <li className='usuario-card' key={produto.nome}>
+            <li className='usuario-card' key={produto.email}>
               <span className='usuario-avatar' aria-hidden='true'>
                 {produto.nome?.charAt(0).toUpperCase()}
               </span>
               <div className='usuario-info'>
                 <strong>{produto.nome}</strong>
+                <a href={`mailto:${produto.preco}`}>{produto.preco}</a>
                 <a href={`mailto:${produto.quantidade}`}>{produto.quantidade}</a>
+                <a href={`mailto:${produto.lote}`}>{produto.lote} </a>
+
               </div>
-              <a className='usuario-telefone' href={`tel:${produto.preco?.replace(/[^\d+]/g, '')}`}>
-                {produto.preco}
-              </a>
-            <a className='usuario-telefone' href={`tel:${produto.lote?.replace(/[^\d+]/g, '')}`}>
+
+               <a href={`tel:${produto.lote?.replace(/[^\d+]/g, '')}`}>
                 {produto.lote}
               </a>
+             
 
+                
+
+        
+
+              
             </li>
+            
           ))}
       </ul>
     </div>
