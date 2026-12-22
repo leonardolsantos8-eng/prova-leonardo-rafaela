@@ -2,13 +2,13 @@ import api from '../../services/api'
 import './styles.css'
 
 export default function ClientesPage() {
-  const [clientes, Setclientes] = useState([])
+  const [clientes, setClientes] = useState([])
 
   useEffect(() => {
-    async function fetchUsuarios() {
+    async function fetchClientes() {
       try {
         const response = await api.get('/clientes')
-        setUsuarios(response.data)
+        setClientes(response.data)
       } catch (error) {
         console.error('Erro ao buscar clientes:', error)
       }
