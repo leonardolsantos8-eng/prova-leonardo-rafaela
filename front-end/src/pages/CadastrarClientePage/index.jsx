@@ -7,6 +7,7 @@ export default function CadastrarClientePage() {
   const [email, setEmail] = useState('')
   const [CPF, setCPF] = useState('')
   const [endereco, setEndereco] = useState('')
+  const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
   async function handleSubmit(event) {
@@ -61,7 +62,7 @@ export default function CadastrarClientePage() {
         <input
           autoComplete='str'
           id='CPF'
-          onChange={event => setTelefone(event.target.value)}
+          onChange={event => setCPF(event.target.value)}
           required
           type='str'
           value={CPF}
@@ -80,7 +81,7 @@ export default function CadastrarClientePage() {
 
         {mensagem && <p aria-live='polite' className='cadastro-feedback sucesso'>{mensagem}</p>}
         {erro && <p aria-live='assertive' className='cadastro-feedback erro'>{erro}</p>}
-      </form>
-    </section>
+         </form>
+        </section>
   )
 }

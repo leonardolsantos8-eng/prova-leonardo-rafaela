@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react'
 import api from '../../services/api'
 import './styles.css'
 
 export default function ClientesPage() {
   const [clientes, setClientes] = useState([])
 
-  useEffect(() => {
+useEffect(() => {
     async function fetchClientes() {
       try {
         const response = await api.get('/clientes')
@@ -30,7 +31,7 @@ export default function ClientesPage() {
         <span className='clientes-count'>{clientes.length} {clientes.length === 1 ? 'cliente' : 'clientes'}</span>
       </div>
       <ul className='clientes-list'>
-          {usuarios.map(usuario => (
+          {clientes.map(cliente => (
 
             <li className='cliente-card' key={cliente.email}>
               <span className='cliente-avatar' aria-hidden='true'>
