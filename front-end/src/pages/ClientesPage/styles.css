@@ -1,0 +1,127 @@
+.clientes-page {
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(220, 230, 235, 0.9);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.clientes-count {
+  flex: 0 0 auto;
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: var(--color-blue);
+  background: #eaf4f7;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.clientes-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cliente-card {
+  display: grid;
+  grid-template-columns: 46px minmax(180px, 1fr) minmax(120px, 0.7fr) minmax(130px, 0.7fr) minmax(180px, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cliente-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(24, 165, 165, 0.45);
+  box-shadow: 0 10px 24px rgba(18, 52, 74, 0.07);
+}
+
+.cliente-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--color-blue), var(--color-teal));
+  font-size: 1.15rem;
+  font-weight: 750;
+}
+
+.cliente-info {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.cliente-info strong {
+  overflow: hidden;
+  color: var(--color-navy);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cliente-info a,
+.cliente-CPF,
+.cliente-telefone,
+.cliente-endereco {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.cliente-info a:hover,
+.cliente-CPF:hover,
+.cliente-telefone:hover,
+.cliente-endereco:hover {
+  color: var(--color-blue);
+  text-decoration: underline;
+}
+
+.clientes-list:empty::after {
+  padding: 32px 20px;
+  border: 1px dashed var(--color-border);
+  border-radius: 16px;
+  color: var(--color-muted);
+  content: "Nenhum cliente cadastrado.";
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .cliente-card {
+    grid-template-columns: 46px 1fr 1fr;
+  }
+
+  .cliente-endereco {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .clientes-page {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .clientes-page .usuarios-heading {
+    align-items: flex-start;
+  }
+
+  .cliente-card {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 15px;
+  }
+
+  .cliente-CPF,
+  .cliente-telefone,
+  .cliente-endereco {
+    grid-column: 2;
+  }
+}

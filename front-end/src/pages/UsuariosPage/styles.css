@@ -118,7 +118,7 @@
   border: 1px dashed var(--color-border);
   border-radius: 16px;
   color: var(--color-muted);
-  content: "Nenhum usuário cadastrado.";
+  content: "Nenhum registro cadastrado.";
   text-align: center;
 }
 

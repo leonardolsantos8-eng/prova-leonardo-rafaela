@@ -32,7 +32,7 @@ export default function ProdutosPage(){
       </div>
 <ul className='usuarios-list'>
           {produtos.map(produto => (
-            <li className='usuario-card' key={produto.email}>
+            <li className='usuario-card' key={produto.id ?? `${produto.nome}-${produto.lote}`}>
               <span className='usuario-avatar' aria-hidden='true'>
                 {produto.nome?.charAt(0).toUpperCase()}
               </span>
@@ -44,14 +44,6 @@ export default function ProdutosPage(){
 
               </div>
 
-               <a href={`tel:${produto.lote?.replace(/[^\d+]/g, '')}`}>
-                {produto.lote}
-              </a>
-             
-
-                
-
-        
 
               
             </li>
